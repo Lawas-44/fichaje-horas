@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: Fichaje",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper White", "canonical": "#ffffff", "tonalRamp": ["#1a1a1a", "#3d3d3d", "#666666", "#8c8c8c", "#b3b3b3", "#d9d9d9", "#efefef", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Timetable Ink", "canonical": "#1a1a1a", "tonalRamp": ["#0d0d0d", "#1a1a1a", "#333333", "#4d4d4d", "#737373", "#999999", "#c4c4c4", "#ececec"] },
+      "muted": { "role": "neutral", "displayName": "Fahrplan Grey", "canonical": "#595959", "tonalRamp": ["#1f1f1f", "#333333", "#474747", "#595959", "#787878", "#9a9a9a", "#c2c2c2", "#e8e8e8"] },
+      "rule": { "role": "neutral", "displayName": "Hairline Grey", "canonical": "#d9d9d9", "tonalRamp": ["#5a5a5a", "#757575", "#919191", "#adadad", "#c4c4c4", "#d9d9d9", "#e8e8e8", "#f5f5f5"] },
+      "past": { "role": "neutral", "displayName": "Past Grey", "canonical": "#8c8c8c", "tonalRamp": ["#303030", "#4a4a4a", "#656565", "#8c8c8c", "#a6a6a6", "#bfbfbf", "#d9d9d9", "#efefef"] },
+      "signal": { "role": "primary", "displayName": "Signal Red", "canonical": "#d8232a", "tonalRamp": ["#4a0a0d", "#760f14", "#a3171d", "#d8232a", "#e5565b", "#ef8a8d", "#f7bec0", "#fce8e9"] }
+    },
+    "typographyMeta": {
+      "clock": { "displayName": "Clock", "purpose": "Elapsed time on the Hoy view." },
+      "title": { "displayName": "Title / Status", "purpose": "View titles and Dentro/Fuera status." },
+      "headline": { "displayName": "Section Heading", "purpose": "h2 section headings." },
+      "body": { "displayName": "Body", "purpose": "Default text and inputs." },
+      "label": { "displayName": "Label", "purpose": "Captions, day headers, field labels." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-expo-out", "value": "cubic-bezier(.19, 1, .22, 1)", "purpose": "Punch button fill (160ms) and strip bar growth (400ms). Disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "359px" },
+      { "name": "column-max", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Punch Button (Entrada)",
+      "kind": "button",
+      "refersTo": "button-punch",
+      "description": "Full-width main action to clock in.",
+      "html": "<button class=\"ds-punch\" type=\"button\">Fichar entrada</button>",
+      "css": ".ds-punch { width: 100%; min-height: 68px; border: 0; border-radius: 2px; background: #1a1a1a; color: #fff; font: 700 20px/1 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(.19,1,.22,1); } .ds-punch:active { transform: translateY(1px); } .ds-punch:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Punch Button (Salida)",
+      "kind": "button",
+      "refersTo": "button-punch-live",
+      "description": "Same button in red while a session is running.",
+      "html": "<button class=\"ds-punch-live\" type=\"button\">Fichar salida</button>",
+      "css": ".ds-punch-live { width: 100%; min-height: 68px; border: 0; border-radius: 2px; background: #d8232a; color: #fff; font: 700 20px/1 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; } .ds-punch-live:active { transform: translateY(1px); } .ds-punch-live:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action in history (AÃ±adir, Exportar).",
+      "html": "<button class=\"ds-btn\" type=\"button\">Exportar CSV</button>",
+      "css": ".ds-btn { min-height: 44px; padding: 0 14px; border: 1px solid #1a1a1a; border-radius: 2px; background: #fff; color: #1a1a1a; font: 700 15px/1 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; } .ds-btn:active { background: #1a1a1a; color: #fff; } .ds-btn:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action, red outline.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Eliminar</button>",
+      "css": ".ds-btn-danger { min-height: 44px; padding: 0 14px; border: 1px solid #d8232a; border-radius: 2px; background: #fff; color: #d8232a; font: 700 15px/1 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; } .ds-btn-danger:active { background: #d8232a; color: #fff; } .ds-btn-danger:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Time Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Field in the history edit form.",
+      "html": "<label class=\"ds-label\">Entrada<input class=\"ds-input\" type=\"time\" value=\"08:12\"></label>",
+      "css": ".ds-label { display: grid; gap: 4px; font: 400 13px/1.4 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #595959; } .ds-input { min-height: 44px; padding: 0 10px; border: 1px solid #1a1a1a; border-radius: 2px; font: 400 16px 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1a1a1a; background: #fff; caret-color: #d8232a; } .ds-input:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Bottom navigation with three line-icon tabs; current tab is ink and bold.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3 2\"/></svg><span>Hoy</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 20V11M12 20V5M19 20v-7\"/></svg><span>GrÃ¡ficos</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 7h14M5 12h14M5 17h14\"/></svg><span>Historial</span></a></nav>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border-top: 1px solid #1a1a1a; font-family: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; } .ds-tabs a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 60px; color: #595959; font-size: 12px; text-decoration: none; } .ds-tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; } .ds-tabs a[aria-current=\"page\"] { color: #1a1a1a; font-weight: 700; } .ds-tabs a:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Totals Row",
+      "kind": "custom",
+      "refersTo": "totals",
+      "description": "Hoy / Semana / Mes in three hairline-separated columns.",
+      "html": "<dl class=\"ds-totals\"><div><dt>Hoy</dt><dd>6 h 20</dd></div><div><dt>Semana</dt><dd>21 h 05</dd></div><div><dt>Mes</dt><dd>88 h 40</dd></div></dl>",
+      "css": ".ds-totals { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-block: 1px solid #1a1a1a; font-family: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; } .ds-totals div { padding: 12px 0 12px 12px; border-left: 1px solid #d9d9d9; } .ds-totals div:first-child { padding-left: 0; border-left: 0; } .ds-totals dt { color: #595959; font-size: 13px; } .ds-totals dd { margin: 4px 0 0; font-size: 22px; font-weight: 700; }"
+    },
+    {
+      "name": "Timetable Strip",
+      "kind": "custom",
+      "refersTo": "strip",
+      "description": "06 to 22 hour axis with ink bar for completed and red bar for the running session.",
+      "html": "<svg class=\"ds-strip\" viewBox=\"0 0 342 64\"><line class=\"g\" x1=\"0\" x2=\"342\" y1=\"20\" y2=\"20\"/><line class=\"g\" x1=\"0\" x2=\"342\" y1=\"52\" y2=\"52\"/><rect class=\"b\" x=\"60\" y=\"26\" width=\"80\" height=\"20\"/><rect class=\"b live\" x=\"170\" y=\"26\" width=\"60\" height=\"20\"/><text x=\"0\" y=\"63\">06</text><text x=\"160\" y=\"63\">14</text><text x=\"324\" y=\"63\">22</text></svg>",
+      "css": ".ds-strip { width: 100%; height: auto; display: block; } .ds-strip text { font: 400 11px 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #595959; font-variant-numeric: tabular-nums; } .ds-strip .g { stroke: #d9d9d9; stroke-width: 1; } .ds-strip .b { fill: #1a1a1a; } .ds-strip .b.live { fill: #d8232a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Timetable Row",
+    "overview": "The day is a row in a railway Fahrplan. Hours read like departures: tabular columns, hairline rules, one grotesque face. White paper and near-black ink carry everything; red appears only for the journey that is running now and for the action that ends it. It is light on purpose, because the app is used outdoors at the work door in daylight.\n\nDensity is calm and operational. One 480px column, one full-width action, rules instead of cards. Depth, decoration and gradients are absent; structure comes from 1px lines and weight changes.",
+    "keyCharacteristics": [
+      "White ground, ink text, grey hairlines, a single signal red.",
+      "One workhorse grotesque, tabular numerals on every figure.",
+      "2px corners at most, 1px rules, no shadows.",
+      "Red means live, or end-the-live-session; never decoration.",
+      "Mobile-first, thumb-reach controls (44px minimum, 68px for the main action)."
+    ],
+    "rules": [
+      { "name": "The Live Red Rule", "body": "Red marks only what is running now or what ends it. If nothing is live, the screen has no red except an error.", "section": "colors" },
+      { "name": "The Ink Rule", "body": "Emphasis is ink and weight 700, not extra colors. Past is grey, present is ink, live is red.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Every number sits in tabular figures so columns of time and totals line up.", "section": "typography" },
+      { "name": "The Flat Paper Rule", "body": "Surfaces sit on the page with rules, never lifted. Hierarchy is made with weight, size and line strength.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use red (#d8232a) only for live state, the clock-out action, errors and destructive actions.",
+      "Do use tabular figures and right-weight (700) for every number that carries meaning.",
+      "Do separate content with 1px rules (#d9d9d9 for rows, #1a1a1a for structure).",
+      "Do keep controls at 44px minimum and the primary action at 68px, full width.",
+      "Do keep corners at 0 or 2px.",
+      "Do keep a 3px ink focus ring with 3px offset on every interactive element."
+    ],
+    "donts": [
+      "Don't build rounded-card dashboards with a hero number and a progress ring; the timetable row is the form.",
+      "Don't add shadows, gradients or glass effects.",
+      "Don't add a second typeface or a second accent color.",
+      "Don't use red for decoration, hover states or emphasis when nothing is live.",
+      "Don't use color alone to signal state; pair it with the label, weight or position."
+    ]
+  }
+}
+
+
