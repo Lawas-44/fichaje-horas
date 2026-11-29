@@ -16,6 +16,10 @@
 </head>
 <body>
 <main id="app">
+  <button type="button" id="theme" class="theme" aria-label="Cambiar a modo oscuro">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+  </button>
 
   <section id="v-hoy" class="view" aria-labelledby="h-hoy">
     <h1 id="h-hoy" class="status"><span class="dot" aria-hidden="true"></span><span id="status">Fuera</span></h1>
@@ -55,9 +59,7 @@
     <div class="actions">
       <button type="button" id="add" class="btn">Añadir jornada</button>
       <button type="button" id="csv" class="btn">Exportar CSV</button>
-      <button type="button" id="pdf" class="btn">Exportar PDF</button>
-      <button type="button" id="theme" class="btn">Tema: automático</button>
-    </div>
+      <button type="button" id="pdf" class="btn">Exportar PDF</button>    </div>
     <div id="list" class="list"></div>
   </section>
 

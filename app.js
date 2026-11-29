@@ -295,21 +295,25 @@ function render() {
   else if (t === 'historial') renderHistorial(now);
 }
 
-// Tema: automático (sistema) → claro → oscuro. The inline script in index.html applies it before first paint.
-const THEMES = ['auto', 'light', 'dark'];
-const THEME_LABEL = { auto: 'automático', light: 'claro', dark: 'oscuro' };
-function themeNow() {
+// Tema: sigue al sistema hasta que se pulsa el botón; entonces queda fijado. index.html lo aplica antes del primer pintado.
+const dark = matchMedia('(prefers-color-scheme: dark)');
+function effectiveTheme() {
   const t = document.documentElement.dataset.theme;
-  return THEMES.includes(t) ? t : 'auto';
+  return t === 'light' || t === 'dark' ? t : dark.matches ? 'dark' : 'light';
 }
-function applyTheme(t) {
-  if (t === 'auto') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = t;
-  try { t === 'auto' ? localStorage.removeItem('fichaje.theme') : localStorage.setItem('fichaje.theme', t); } catch {}
-  $('theme').textContent = `Tema: ${THEME_LABEL[t]}`;
+function syncThemeButton() {
+  const mode = effectiveTheme();
+  $('theme').dataset.mode = mode;
+  $('theme').setAttribute('aria-label', mode === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
 }
-$('theme').textContent = `Tema: ${THEME_LABEL[themeNow()]}`;
-$('theme').addEventListener('click', () => applyTheme(THEMES[(THEMES.indexOf(themeNow()) + 1) % 3]));
+$('theme').addEventListener('click', () => {
+  const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('fichaje.theme', next); } catch {}
+  syncThemeButton();
+});
+dark.addEventListener('change', syncThemeButton);
+syncThemeButton();
 
 $('punch').addEventListener('click', punch);
 $('add').addEventListener('click', addSession);

@@ -1,5 +1,4 @@
-// shortcut: cache-first, bump CACHE when shipping new files so clients refresh.
-const CACHE = 'fichaje-v3';
+const CACHE = 'fichaje-v4';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'logic.js', 'icon.svg', 'manifest.webmanifest',
   'assets/fonts/hanken-grotesk-latin.woff2', 'assets/fonts/hanken-grotesk-latin-ext.woff2'];
 
@@ -17,5 +16,10 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+  // Network first so updates show up at once; cache is the offline fallback.
+  e.respondWith(fetch(e.request).then((res) => {
+    const copy = res.clone();
+    if (res.ok) caches.open(CACHE).then((c) => c.put(e.request, copy));
+    return res;
+  }).catch(() => caches.match(e.request)));
 });
