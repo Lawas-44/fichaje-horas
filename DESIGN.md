@@ -191,3 +191,7 @@ Day header (13px bold muted, ink bottom rule), then 52px expandable rows with ha
 - **Don't** use red for decoration, hover states or emphasis when nothing is live.
 - **Don't** use color alone to signal state; pair it with the label, weight or position.
 
+
+## Themes
+
+Light is the default token set. Dark follows `prefers-color-scheme` and can be forced from Historial (Tema: automático / claro / oscuro, stored in localStorage `fichaje.theme`). Dark tokens: paper #141414, ink #f2f2f2, muted #a6a6a6, rule #353535, past #6e6e6e, signal #ff5a63; text on ink and on signal is #141414. Charts and the timetable strip use only these tokens (past = muted grey, current = ink, live = signal), so both themes read the same way. Print always renders light.

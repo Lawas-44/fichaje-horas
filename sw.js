@@ -1,5 +1,5 @@
 // shortcut: cache-first, bump CACHE when shipping new files so clients refresh.
-const CACHE = 'fichaje-v2';
+const CACHE = 'fichaje-v3';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'logic.js', 'icon.svg', 'manifest.webmanifest',
   'assets/fonts/hanken-grotesk-latin.woff2', 'assets/fonts/hanken-grotesk-latin-ext.woff2'];
 

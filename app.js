@@ -295,6 +295,22 @@ function render() {
   else if (t === 'historial') renderHistorial(now);
 }
 
+// Tema: automático (sistema) → claro → oscuro. The inline script in index.html applies it before first paint.
+const THEMES = ['auto', 'light', 'dark'];
+const THEME_LABEL = { auto: 'automático', light: 'claro', dark: 'oscuro' };
+function themeNow() {
+  const t = document.documentElement.dataset.theme;
+  return THEMES.includes(t) ? t : 'auto';
+}
+function applyTheme(t) {
+  if (t === 'auto') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = t;
+  try { t === 'auto' ? localStorage.removeItem('fichaje.theme') : localStorage.setItem('fichaje.theme', t); } catch {}
+  $('theme').textContent = `Tema: ${THEME_LABEL[t]}`;
+}
+$('theme').textContent = `Tema: ${THEME_LABEL[themeNow()]}`;
+$('theme').addEventListener('click', () => applyTheme(THEMES[(THEMES.indexOf(themeNow()) + 1) % 3]));
+
 $('punch').addEventListener('click', punch);
 $('add').addEventListener('click', addSession);
 $('csv').addEventListener('click', exportCSV);
