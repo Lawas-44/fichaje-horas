@@ -2,6 +2,7 @@ import {
   HOUR, startOfDay, addDays, startOfWeek, startOfMonth, addMonths, totalIn, dayTotals, weekTotals, monthTotals,
   fmtHM, fmtClock, fmtTime, toInputValue, fromInputValue, toCSV, overlap,
 } from './logic.js';
+import { renderPay, togglePayForm } from './pay.js';
 
 const KEY = 'fichaje.v1';
 const $ = (id) => document.getElementById(id);
@@ -120,7 +121,7 @@ function renderStrip(now) {
 
 /* ---------- Gráficos ---------- */
 
-function bars(svg, items, { scale, unit }) {
+function bars(svg, items, { scale, unit, aria = fmtHM }) {
   const W = 342, H = 170, base = 140, gap = 8;
   const n = items.length;
   const bw = (W - gap * (n - 1)) / n;
@@ -137,7 +138,7 @@ function bars(svg, items, { scale, unit }) {
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = html;
-  svg.setAttribute('aria-label', `${svg.getAttribute('aria-label').split(':')[0]}: ` + items.map((i) => `${i.label} ${fmtHM(i.ms)}`).join(', '));
+  svg.setAttribute('aria-label', `${svg.getAttribute('aria-label').split(':')[0]}: ` + items.map((i) => `${i.label} ${aria(i.ms)}`).join(', '));
 }
 
 function renderGraficos(now) {
@@ -274,7 +275,7 @@ function exportPDF() {
 
 /* ---------- Navegación y bucle ---------- */
 
-const TABS = ['hoy', 'graficos', 'historial'];
+const TABS = ['hoy', 'graficos', 'sueldo', 'historial'];
 
 function showTab() {
   const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'hoy';
@@ -292,6 +293,7 @@ function render() {
   $('demo').hidden = $('demo2').hidden = !DEMO;
   if (t === 'hoy') renderHoy(now);
   else if (t === 'graficos') renderGraficos(now);
+  else if (t === 'sueldo') renderPay({ $, el, bars, redraw: render });
   else if (t === 'historial') renderHistorial(now);
 }
 
@@ -317,6 +319,7 @@ syncThemeButton();
 
 $('punch').addEventListener('click', punch);
 $('add').addEventListener('click', addSession);
+$('pay-add').addEventListener('click', () => { togglePayForm(); render(); });
 $('csv').addEventListener('click', exportCSV);
 $('pdf').addEventListener('click', exportPDF);
 window.addEventListener('hashchange', showTab);

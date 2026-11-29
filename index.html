@@ -53,6 +53,19 @@
     <svg id="c-mes" class="chart" role="img" aria-label="Horas por mes"></svg>
   </section>
 
+  <section id="v-sueldo" class="view" aria-labelledby="h-sueldo" hidden>
+    <h1 id="h-sueldo" class="title">Sueldo</h1>
+    <dl class="totals" id="pay-totals"></dl>
+    <h2>Neto de los últimos 6 meses</h2>
+    <svg id="c-pay" class="chart" role="img" aria-label="Neto por mes"></svg>
+    <div class="actions">
+      <button type="button" id="pay-add" class="btn">Añadir nómina</button>
+    </div>
+    <div id="pay-form"></div>
+    <div id="pay-list" class="list"></div>
+    <p class="note">Las nóminas se guardan solo en este dispositivo, dentro del navegador. Si borras los datos del navegador se pierden.</p>
+  </section>
+
   <section id="v-historial" class="view" aria-labelledby="h-historial" hidden>
     <h1 id="h-historial" class="title">Historial</h1>
     <p class="demo" id="demo2" hidden>Datos de demostración, no se guardan.</p>
@@ -75,6 +88,10 @@
   <a href="#graficos" data-tab="graficos">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>
     <span>Gráficos</span>
+  </a>
+  <a href="#sueldo" data-tab="sueldo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10"/><circle cx="12" cy="12" r="2.5"/></svg>
+    <span>Sueldo</span>
   </a>
   <a href="#historial" data-tab="historial">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3M10 7h10M4 12h3M10 12h10M4 17h3M10 17h10"/></svg>

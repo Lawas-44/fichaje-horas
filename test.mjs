@@ -1,6 +1,6 @@
 // Run: node test.mjs
 import assert from 'node:assert/strict';
-import { HOUR, overlap, totalIn, dayTotals, weekTotals, startOfWeek, fmtHM, fmtClock, toCSV } from './logic.js';
+import { HOUR, overlap, totalIn, dayTotals, weekTotals, startOfWeek, fmtHM, fmtClock, toCSV, parseMoney, payByMonth, fmtMonth } from './logic.js';
 
 const at = (y, m, d, h = 0, min = 0) => new Date(y, m - 1, d, h, min).getTime();
 const now = at(2026, 11, 29, 12); // Sunday
@@ -29,5 +29,24 @@ assert.equal(fmtClock(31860000), '08:51:00');
 
 const csv = toCSV([{ id: 'a', start: at(2026, 11, 2, 8, 30), end: at(2026, 11, 2, 17, 0) }], now);
 assert.equal(csv, 'fecha;entrada;salida;horas\r\n2026-11-02;08:30;17:00;8,50\r\n');
+
+// money parsing
+assert.equal(parseMoney('1.850,50'), 1850.5);
+assert.equal(parseMoney('1850.5'), 1850.5);
+assert.equal(parseMoney('1 850 €'), 1850);
+assert.equal(parseMoney('1.850.000'), 1850000);
+assert.equal(parseMoney('12,5'), 12.5);
+assert.ok(Number.isNaN(parseMoney('')));
+assert.ok(Number.isNaN(parseMoney('abc')));
+assert.ok(Number.isNaN(parseMoney('-5')));
+
+// net pay by month: extra pay in same month adds up, other months stay 0
+const pays = [{ month: '2026-11', net: 1800 }, { month: '2026-11', net: 900 }, { month: '2026-09', net: 1750 }];
+const series = payByMonth(pays, 6, now);
+assert.equal(series.length, 6);
+assert.equal(series[5].ms, 2700);
+assert.equal(series[3].ms, 1750);
+assert.equal(series[4].ms, 0);
+assert.equal(fmtMonth('2026-11'), 'nov 2026');
 
 console.log('ok');

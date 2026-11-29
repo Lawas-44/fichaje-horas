@@ -1,5 +1,5 @@
-const CACHE = 'fichaje-v4';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'logic.js', 'icon.svg', 'manifest.webmanifest',
+const CACHE = 'fichaje-v5';
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'logic.js', 'pay.js', 'icon.svg', 'manifest.webmanifest',
   'assets/fonts/hanken-grotesk-latin.woff2', 'assets/fonts/hanken-grotesk-latin-ext.woff2'];
 
 self.addEventListener('install', (e) => {

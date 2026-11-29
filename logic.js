@@ -70,6 +70,34 @@ export function fmtDate(t) {
 export const toInputValue = (t) => `${fmtDate(t)}T${fmtTime(t)}`;
 export const fromInputValue = (v) => new Date(v).getTime();
 
+// "1.850,50" | "1850.5" | "1 850 €" -> number; NaN when invalid or negative.
+export function parseMoney(text) {
+  let s = String(text).replace(/[€\s]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  const n = s === '' ? NaN : Number(s);
+  return Number.isFinite(n) && n >= 0 ? n : NaN;
+}
+
+export const fmtEur = (n) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' }).format(n);
+
+// "2026-11" -> "nov 2026"
+export function fmtMonth(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  return `${new Intl.DateTimeFormat('es', { month: 'short' }).format(new Date(y, m - 1, 1)).replace('.', '')} ${y}`;
+}
+
+// Net pay per month for the last `count` months, same shape as monthTotals ({from, ms}); ms holds euros.
+export function payByMonth(pays, count, now) {
+  const first = addMonths(startOfMonth(now), -(count - 1));
+  return Array.from({ length: count }, (_, i) => {
+    const from = addMonths(first, i);
+    const d = new Date(from);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    return { from, ms: pays.filter((p) => p.month === key).reduce((n, p) => n + p.net, 0) };
+  });
+}
+
 // Semicolon separated so Spanish-locale Excel opens it in columns.
 export function toCSV(sessions, now) {
   const rows = [...sessions].sort((a, b) => a.start - b.start).map((s) => {
